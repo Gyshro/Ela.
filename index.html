@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Ela</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main id="app">
+      <section id="intro" class="screen active" aria-label="Introdução">
+        <div class="intro-overlay"></div>
+        <p id="intro-text" class="intro-text"></p>
+      </section>
+
+      <section id="game" class="screen" aria-label="Jogo da negatividade">
+        <header class="game-header">
+          <h1>Defenda a menina!</h1>
+          <div class="hud-row">
+            <div class="score-board">Pontos: <span id="score">0</span> / 12</div>
+            <div id="life" class="life" aria-label="Vida da menina">
+              <span class="life-bar active"></span>
+              <span class="life-bar active"></span>
+              <span class="life-bar active"></span>
+              <span class="life-bar active"></span>
+            </div>
+          </div>
+        </header>
+
+        <div class="arena" id="arena">
+          <div class="girl-zone">
+            <img
+              src="girl.png"
+              alt="Menina olhando para os lados"
+              class="girl"
+              id="girl"
+            />
+          </div>
+
+          <div class="faces-zone" id="faces-zone" aria-live="polite"></div>
+          <button id="pan" class="pan" aria-label="Panela arrastável">🍳</button>
+
+          <div id="start-panel" class="start-panel">
+            <p>
+              Arraste a panela e afaste a negatividade antes que ela alcance a menina. Você tem 4 barras de vida.
+            </p>
+            <button id="start-game" class="panel-btn">Começar jogo</button>
+          </div>
+
+          <div id="game-over" class="start-panel" hidden>
+            <p>Game Over 💔<br />Tente novamente!</p>
+            <button id="retry-game" class="panel-btn">Jogar de novo</button>
+          </div>
+        </div>
+
+        <button id="next-scene" class="next-scene" hidden>Continuar história ✨</button>
+      </section>
+
+      <section id="story" class="screen" aria-label="Tela de escrita">
+        <h2>Escrevendo no papel...</h2>
+        <p class="story-tip">Toque na caneta para ela escrever e seguir as letras.</p>
+
+        <div class="paper-wrap" id="paper-wrap">
+          <div id="paper" class="paper"></div>
+          <button id="pen" class="pen" aria-label="Caneta">✒️</button>
+        </div>
+
+        <audio id="bg-music" src="MUSICA.mp3" preload="auto"></audio>
+      </section>
+    </main>
+
+    <script src="style.js"></script>
+  </body>
+</html>
